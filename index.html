@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Agroforestry Funding Pathways · built 2026-12-08 · version 92ee564 · data/programs.json 43 entries · single-file (Primer embedded) -->
+<!-- Agroforestry Funding Pathways · built 2026-12-08 · version 521f8e1 · data/programs.json 43 entries · single-file (Primer embedded) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -298,7 +298,7 @@
   &nbsp;·&nbsp; <a href="https://savannainstitute.org" target="_blank" rel="noopener">savannainstitute.org<span class="sr-only"> (opens in a new tab)</span></a>
   <p style="margin-top:10px"><strong>Private by design:</strong> this tool runs entirely in your browser. Your answers are never sent anywhere, saved, or tracked — no cookies, no analytics. Reload the page and they're gone.
   </p>
-  <p class="build-stamp">Version 2026-12-08 · 92ee564</p>
+  <p class="build-stamp">Version 2026-12-08 · 521f8e1</p>
 </footer>
 
 <script>
@@ -634,6 +634,15 @@ const REDUCE=(typeof window!=="undefined"&&typeof window.matchMedia==="function"
 // tell the host page where to scroll (offset = px from the top of this document) and how tall we are.
 const IN_FRAME=(typeof window!=="undefined")&&!!window.parent&&window.parent!==window;
 function hostScrollTo(offset){ if(!IN_FRAME) return; try{ window.parent.postMessage({type:"ff-scroll-top",offset:Math.max(0,Math.round(offset||0))},"*"); }catch(e){} }
+// After a step change, bring the question card (progress line + heading) to the top of the window, 12px below
+// the edge; scroll only UP, and only when that point is above the window (on a screen where it shows, stay still).
+// Embedded: the host page cannot be measured from here, so always tell it the card's offset (the snippet adds the gap).
+function scrollToCard(){
+  const el=(!progEl.hidden)?progEl:app;
+  const y=el.getBoundingClientRect().top+(window.pageYOffset||0);
+  if(el.getBoundingClientRect().top<0) window.scrollTo({top:Math.max(0,y-12),behavior:REDUCE?"auto":"smooth"});
+  hostScrollTo(y);
+}
 if(IN_FRAME && document.body && typeof ResizeObserver==="function"){
   // Measure the body box, not documentElement.scrollHeight: the root's scrollHeight is never smaller than the
   // viewport, which in an auto-height iframe is the height the host last set, so it could only grow.
@@ -805,7 +814,7 @@ function renderQuestion(scrollTop){
   const back=document.getElementById("back");
   if(back)back.onclick=()=>{if(step>0){step--;renderQuestion(true);}};
   if(scrollTop){
-    window.scrollTo({top:0,behavior:REDUCE?"auto":"smooth"}); hostScrollTo(0);
+    scrollToCard();
     // Move focus to the new question's heading so keyboard/screen-reader users land on it (the old button was removed).
     const qh=document.getElementById("qTitle");
     if(qh) qh.focus({preventScroll:true});
@@ -1089,7 +1098,7 @@ function renderResults(){
     for(const k in answers)delete answers[k];
     step=0;renderQuestion(true);
   };
-  window.scrollTo({top:0,behavior:REDUCE?"auto":"smooth"}); hostScrollTo(0);
+  scrollToCard();
   const rh=document.getElementById("resultsTitle");
   if(rh) rh.focus({preventScroll:true});
 }
