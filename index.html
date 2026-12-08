@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<!-- Funding Types Finder · built 2026-12-08 · version 6cf7fba · data/programs.json 43 entries · single-file (Primer embedded) -->
+<!-- Agroforestry Funding Pathways · built 2026-12-08 · version 92ee564 · data/programs.json 43 entries · single-file (Primer embedded) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Funding Types Finder | Savanna Institute</title>
-<meta name="description" content="Answer a few questions and find the types of funding — grants, cost-share, loans, and more — that fit your agroforestry or perennial-crop farm. Free, from Savanna Institute.">
+<title>Agroforestry Funding Pathways | Savanna Institute</title>
+<meta name="description" content="Answer a few questions and find the kinds of funding — grants, cost-share, tax programs, loans and more — that fit your agroforestry or perennial-crop farm. Free, from Savanna Institute.">
 <!-- The canonical/og:url, og:image and footer Privacy links are filled from data/site.json by tools/build.mjs; a tag whose URL is empty there is left out of the build (see DEPLOY.md). -->
 <meta name="theme-color" content="#507754">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Savanna Institute">
-<meta property="og:title" content="Funding Types Finder | Savanna Institute">
-<meta property="og:description" content="Answer a few questions and find the types of funding — grants, cost-share, loans, and more — that fit your agroforestry or perennial-crop farm. Free, from Savanna Institute.">
+<meta property="og:title" content="Agroforestry Funding Pathways | Savanna Institute">
+<meta property="og:description" content="Answer a few questions and find the kinds of funding — grants, cost-share, tax programs, loans and more — that fit your agroforestry or perennial-crop farm. Free, from Savanna Institute.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23507754'/%3E%3Ccircle cx='16' cy='13' r='8' fill='%23889E6E'/%3E%3Crect x='14.5' y='17' width='3' height='10' rx='1.5' fill='%23EEEAE1'/%3E%3C/svg%3E">
 <!-- Optional, needs SI's mark: <link rel="apple-touch-icon" href="APPLE_TOUCH_ICON_URL"> -->
@@ -51,6 +51,7 @@
   header p{max-width:58ch;margin-top:12px;color:#f3f7f2;font-size:1.02rem}
 
   .progress{display:flex;gap:7px;margin:30px 0 26px}
+  .progress[hidden]{display:none}
   .progress .seg{flex:1;height:6px;border-radius:99px;background:var(--slate);transition:background .35s}
   .progress .seg.done{background:var(--sage)}
   .progress .seg.active{background:var(--lake-blue)}
@@ -61,6 +62,13 @@
   .q-title{font-size:1.5rem;margin-bottom:6px}
   .q-sub{color:var(--ink-soft);font-size:.95rem;margin-bottom:22px}
   .q-sub .multi{color:var(--stem-green-text);font-weight:500}
+  .start-lede{font-size:1.05rem;color:var(--ink);margin-bottom:6px}
+  .start-h{font-size:1.15rem;color:var(--si-green);margin:20px 0 8px}
+  .start-list{padding-left:1.2em;color:var(--ink-soft);font-size:.95rem}
+  .start-list li{margin:5px 0}
+  .start-note{background:var(--cream);border-left:4px solid var(--sage);border-radius:8px;padding:10px 14px;font-size:.9rem;color:var(--ink-soft);margin-top:22px}
+  .start-note strong{color:var(--ink)}
+  .start-nav{justify-content:flex-end}
   .part-intro{background:var(--cream);border-left:4px solid var(--sage);border-radius:8px;padding:10px 14px;font-size:.88rem;color:var(--ink-soft);margin-bottom:16px}
 
   .options{display:grid;gap:11px}
@@ -277,8 +285,8 @@
 <header>
   <div class="wrap">
     <div class="eyebrow">Savanna Institute · Technical Assistance</div>
-    <h1>What types of funding fit your farm?</h1>
-    <p>Answer a few questions and we'll point you to the <em>kinds</em> of funding worth exploring for farms in the Upper Midwest (WI, MN, IL, IA, MI) — grants, cost-share, loans, and more — ordered from lowest cost of funds to highest. Click any type to see the specific programs inside it.</p>
+    <h1>Agroforestry Funding Pathways</h1>
+    <p>Find the kinds of funding that fit your farm.</p>
   </div>
 </header>
 <main class="wrap">
@@ -290,7 +298,7 @@
   &nbsp;·&nbsp; <a href="https://savannainstitute.org" target="_blank" rel="noopener">savannainstitute.org<span class="sr-only"> (opens in a new tab)</span></a>
   <p style="margin-top:10px"><strong>Private by design:</strong> this tool runs entirely in your browser. Your answers are never sent anywhere, saved, or tracked — no cookies, no analytics. Reload the page and they're gone.
   </p>
-  <p class="build-stamp">Version 2026-12-08 · 6cf7fba</p>
+  <p class="build-stamp">Version 2026-12-08 · 92ee564</p>
 </footer>
 
 <script>
@@ -619,7 +627,7 @@ const answers={};
 let step=0;
 const app=document.getElementById("app");
 const progEl=document.getElementById("progress");
-if(!app || !progEl){ console.error("Funding Types Finder: #app or #progress is missing from the page; nothing rendered."); return; }
+if(!app || !progEl){ console.error("Agroforestry Funding Pathways: #app or #progress is missing from the page; nothing rendered."); return; }
 // Honour "reduce motion" for the JS-driven scrolling too (the CSS block only covers CSS scrolling).
 const REDUCE=(typeof window!=="undefined"&&typeof window.matchMedia==="function")?window.matchMedia("(prefers-reduced-motion: reduce)").matches:false;
 // Embedding (iframe only — see docs/embed-snippet.html): an auto-height iframe never scrolls itself, so
@@ -683,11 +691,37 @@ function questionGlossHtml(texts){
   if(!byDef.size) return "";
   return `<details class="how-works q-gloss"><summary>What do these words mean? <span class="hw-chev" aria-hidden="true">›</span></summary><div class="how-body"><dl class="gloss-list">${glossaryItemsHtml(Array.from(byDef.values()))}</dl></div></details>`;
 }
+// Start page (Dec 2026): shown once on load, before question 1; no progress bar. "Start over" on the results goes to question 1.
+function renderStart(){
+  progEl.hidden=true;
+  app.innerHTML=`
+   <div class="card fade start">
+     <p class="start-lede">Answer ${QUESTIONS.length} short questions about your farm and your plans. You'll see the kinds of funding that fit your answers — grants, cost-share, tax programs, loans, environmental credits and more — ordered from the lowest cost of funds to the highest.</p>
+     <h2 class="start-h">What you'll get</h2>
+     <ul class="start-list">
+       <li>Each kind of funding explained in plain words: who it suits and what to watch out for.</li>
+       <li>Example programs, with a search phrase and the funder's website to find each one.</li>
+       <li>Links to the Financing Trees Primer for more depth.</li>
+       <li>A button to print your results or save them as a PDF.</li>
+     </ul>
+     <h2 class="start-h">Before you start</h2>
+     <ul class="start-list">
+       <li>It takes about 3 minutes. There's nothing to sign up for.</li>
+       <li>It's built for farms in Wisconsin, Minnesota, Illinois, Iowa and Michigan. Farms elsewhere still see national programs.</li>
+       <li>Your answers stay on your device. Nothing is sent, saved or tracked.</li>
+     </ul>
+     <p class="start-note"><strong>Good to know.</strong> This is a starting point, not advice. Programs change, so confirm the details with the funder. For tax or legal questions, ask a professional.</p>
+     <div class="nav start-nav"><button class="btn btn-primary" id="startBtn">Start →</button></div>
+   </div>`;
+  const sb=document.getElementById("startBtn");
+  if(sb) sb.onclick=()=>{ step=0; renderQuestion(true); };
+}
 function renderQuestion(scrollTop){
   pruneHiddenAnswers();
   let list=activeQuestions();
   if(step>list.length-1) step=list.length-1;
   if(step<0) step=0;
+  progEl.hidden=false;
   renderProgress();
   const q=list[step];
   const val=answers[q.id];
@@ -836,7 +870,7 @@ function buildNotes(a){
   else if(a.state){
     if(hid) notes.push("<b>"+hid+" programs that only operate in other states</b> are hidden from your results. Use <b>Show all "+PROGRAMS.length+" funding options</b> at the bottom to see everything."); }
   if(isTribal(a)&&a.appetite==="grants") notes.push("Akiptan, the Native-focused lender, is a <b>loan</b>, so it's hidden while you've chosen grants only — change the debt answer to see it.");
-  if(a.independence==="rulesok") notes.push("Because you're <b>comfortable with program requirements</b>, the federal cost-share and incentive programs are worth a hard look — they're often the cheapest capital available, and the practice standards exist to set your planting up to succeed.");
+  if(a.independence==="rulesok") notes.push("Because you're <b>comfortable with program requirements</b>, the federal cost-share and incentive programs are worth a hard look — they're often the lowest-cost funding available, and the practice standards exist to set your planting up to succeed.");
   return notes;
 }
 
@@ -916,13 +950,13 @@ function renderResults(){
 
   let html=`
    <div class="card fade">
-     <div class="print-only print-head"><div class="print-title">Funding Types Finder — Savanna Institute</div><div class="print-meta">Results saved ${dateText}</div></div>
+     <div class="print-only print-head"><div class="print-title">Agroforestry Funding Pathways — Savanna Institute</div><div class="print-meta">Results saved ${dateText}</div></div>
      <div class="results-intro">
        <div class="step-label">Your results</div>
        <h2 id="resultsTitle" tabindex="-1">Funding types to explore</h2>
        <p>${a.independence==="independent"
          ? `Here are the <em>kinds</em> of funding that fit your answers. Because you'd rather <strong>do things your own way</strong>, the most flexible options are at the top and the rules-heavy programs (government cost-share, grants, easements, and contracts) are pushed to the bottom — still listed if you want to weigh the trade-off.`
-         : `Here are the <em>kinds</em> of funding that fit your answers, ordered from lowest cost of funds to highest. Start at the top — that's the cheapest money for you.`}</p>
+         : `Here are the <em>kinds</em> of funding that fit your answers, ordered from lowest cost of funds to highest. Start at the top: these carry the lowest cost to you.`}</p>
      </div>
      <div class="print-only answers-summary"><h3>Your answers</h3><dl>${answersHtml}</dl></div>
      ${canPrint?`<div class="print-row no-print">${printBtn}<span class="print-hint">In the print window, choose “Save as PDF” to keep a copy.</span></div>`:""}
@@ -931,7 +965,7 @@ function renderResults(){
      <details class="how-works">
        <summary>How are these chosen? <span class="hw-chev" aria-hidden="true">›</span></summary>
        <div class="how-body">
-         <p>This tool does two things with your answers. First, it <b>hides options you're not eligible for</b> — for example, programs that require land you don't have yet, programs that don't operate in your state, or loans when you've said you only want grants. Then it <b>ranks what's left by how well it fits</b> your stage, capital need, and situation, ordered from cheapest money to most expensive.</p>
+         <p>This tool does two things with your answers. First, it <b>hides options you're not eligible for</b> — for example, programs that require land you don't have yet, programs that don't operate in your state, or loans when you've said you only want grants. Then it <b>ranks what's left by how well it fits</b> your stage, capital need, and situation, ordered from the lowest cost of funds to the highest.</p>
          <p>That's why two different sets of answers produce different lists: it's not just reordering the same options, it's filtering them too. You're seeing <b>${scored.length} of ${PROGRAMS.length}</b> programs. Want to see everything regardless of fit? Use the button at the bottom.</p>
        </div>
      </details>`;
@@ -1061,7 +1095,7 @@ function renderResults(){
 }
 
 window.FundingFinder={PROGRAMS,QUESTIONS,CATEGORIES,CAT_ORDER,CAT_TIERS,APPETITE_ALLOWS,GLOSSARY,GLOSS_LABEL,STATE_CODES,PRIMER_URL,scoreProgram,buildNotes,matchWhen,boostPoints};
-renderQuestion();
+renderStart();
 })();
 </script>
 <!-- Primer PDF (base64) sits AFTER the app script so the first question renders before the 5 MB finishes downloading. -->
